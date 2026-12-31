@@ -6,7 +6,7 @@ Właściciel projektu przeszedł tę listę w etapie 0, 31.12.2026. Zmianę decy
 | --- | --- | --- | --- | --- |
 | D1 | Dla kogo jest pierwsza wersja? | Specjalista jakości lub właściciel procesu w polskiej firmie 20–250 osób | Duże firmy mają już ADONIS, Signavio lub ARIS | potwierdzona 31.12.2026 |
 | D2 | Jaki jest cel projektu? | Otwarty projekt, z możliwością płatnego hostingu później | Nie zamyka żadnej drogi | potwierdzona 31.12.2026 |
-| D3 | Jak się nazywa? | Limena | Krótka, łagodna i międzynarodowa. 31.12.2026 polski rejestr nie miał takiego znaku, właściciel projektu nie znalazł go w TMview, a domena `limena.pl` była wolna | potwierdzona 31.12.2026 |
+| D3 | Jak się nazywa? | Limena, także repozytorium na GitHubie | Krótka, łagodna i międzynarodowa. 31.12.2026 polski rejestr nie miał takiego znaku, właściciel projektu nie znalazł go w TMview, a domena `limena.pl` była wolna | potwierdzona 31.12.2026 |
 | D4 | Jaka licencja? | Apache-2.0 | Zachęca firmy i obejmuje patenty; zgodna z licencją MIT; bpmn-js ma dodatkowy warunek znaku wodnego (T2) | potwierdzona 31.12.2026 |
 | D5 | Repozytorium publiczne czy prywatne? | Prywatne w etapie 0. Publiczne przed etapem 1, z dopiskiem „w budowie” | Na darmowym planie GitHuba strona pokazowa i ochrona gałęzi głównej działają tylko w publicznych repozytoriach, a wymaga ich bramka etapu 1 | potwierdzona 31.12.2026 |
 | D6 | Gdzie są dane? | Etapy 1–6: w przeglądarce użytkownika. Od etapu 7: własny serwer w jednym kontenerze | Szybki start bez serwera, potem praca zespołowa | potwierdzona 31.12.2026 |

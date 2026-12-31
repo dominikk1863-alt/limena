@@ -9,7 +9,7 @@ Powstała specyfikacja `docs/SPEC.md` z 40 historyjkami i 120 kryteriami, a wła
 | Kryterium | Dowód | Spełnione |
 | --- | --- | --- |
 | Każde kryterium da się sprawdzić testem albo pokazem | Skrypt sprawdził formę wszystkich 120 kryteriów: każde ma „Zakładając, gdy, wtedy” i znacznik. 110 to testy, 10 to pokazy | tak |
-| Otwarte pytania są na jednej liście na końcu | `docs/SPEC.md`, punkt 11: 9 pytań z rekomendacją i terminem | tak |
+| Otwarte pytania są na jednej liście na końcu | `docs/SPEC.md`, punkt 11: 8 pytań z rekomendacją i terminem | tak |
 | Recenzent nie znalazł sprzeczności między SPEC, WIZJĄ i METODĄ | Dwie recenzje: 27 i 24 uwagi, poprawki naniesione. Druga potwierdziła zgodność progów z planem, poziomów uwag z METODĄ i listy „czego nie robimy” z WIZJĄ | tak, z zastrzeżeniem: poprawek po drugiej recenzji recenzent nie sprawdzał |
 | Specyfikacja ma wyraźne „tak” | Odpowiedź właściciela projektu: „Tak, zatwierdzam” | tak |
 
@@ -22,8 +22,7 @@ Powstała specyfikacja `docs/SPEC.md` z 40 historyjkami i 120 kryteriami, a wła
 
 ## Do decyzji
 
-1. Nazwa repozytorium (O10), przed etapem 1. Rekomendacja: zmienić `nurt` na `limena`.
-2. Przełączenie repozytorium na publiczne, przed etapem 1. Rekomendacja: tak, zgodnie z D5.
+1. Przełączenie repozytorium na publiczne, przed etapem 1. Rekomendacja: tak, zgodnie z D5.
 
 ## Dla pilota
 
@@ -36,7 +35,7 @@ Nie sprawdzono: poprawek po drugiej recenzji, znaków podobnych do Limeny, ochro
 Zmiana planu: reguła R36 przechodzi z etapu 3 do 4.
 Kluczowe zasady: błędu strażnika nie da się pominąć, zatwierdza tylko właściciel,
 pełny wywiad widzą tylko rozmówca i prowadzący.
-Przed etapem 1: zmienić nazwę repozytorium i przełączyć je na publiczne.
-Pull request: https://github.com/dominikk1863-alt/nurt/pull/1
+Przed etapem 1: przełączyć repozytorium na publiczne.
+Pull request: https://github.com/dominikk1863-alt/limena/pull/1
 Pytanie na dziś: czy nazwa „Limena” pasuje do produktu?
 ```

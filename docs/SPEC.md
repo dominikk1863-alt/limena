@@ -442,4 +442,3 @@ Poziomy uwag: błąd (error), ostrzeżenie (warning), wskazówka (hint).
 | O7 | Jak wysyłać przypomnienia o przeglądzie: tylko w aplikacji czy także e-mailem? | Na start w aplikacji. E-mail jako opcja, bo wymaga serwera poczty firmy | etapem 7 |
 | O8 | Ile czasu ma rozmówca na odpowiedzi i co, jeśli ktoś przekaże link dalej? | 14 dni na odpowiedzi, a odczyt i usunięcie tak długo, jak istnieje wywiad. Link działa w pierwszej przeglądarce, w której go otwarto. Gdy rozmówca ją zmieni, prowadzący wysyła nowy, a stary przestaje działać | etapem 7 |
 | O9 | Jak długo kosz na serwerze przechowuje szkice? | 30 dni | etapem 7 |
-| O10 | Czy zmienić nazwę repozytorium z `nurt` na `limena`? | Tak, bo trafi ona do adresu strony pokazowej | etapem 1 |
