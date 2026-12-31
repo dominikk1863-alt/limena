@@ -1,17 +1,43 @@
 # Decyzje
 
-Każdy wiersz ma propozycję startową. Zmień ją, jeśli jest inna, i zmień status na „potwierdzona”. Etap 0 zaczyna się od przejścia tej listy.
+Właściciel projektu przeszedł tę listę w etapie 0, 31.12.2026. Zmianę decyzji zaczynamy od tego pliku i `docs/SPEC.md`, dopiero potem zmieniamy kod.
 
 | Nr | Pytanie | Propozycja | Dlaczego | Status |
 | --- | --- | --- | --- | --- |
-| D1 | Dla kogo jest pierwsza wersja? | Specjalista jakości lub właściciel procesu w polskiej firmie 20–250 osób | Duże firmy mają już ADONIS, Signavio lub ARIS | do potwierdzenia |
-| D2 | Jaki jest cel projektu? | Otwarty projekt, z możliwością płatnego hostingu później | Nie zamyka żadnej drogi | do potwierdzenia |
-| D3 | Jak się nazywa? | Nurt (robocza) | Krótka, kojarzy się z przepływem; 29.12.2026 nazwa była wolna w npm | do potwierdzenia |
-| D4 | Jaka licencja? | Apache-2.0 | Zachęca firmy i obejmuje patenty; zgodna z licencjami użytych bibliotek MIT | do potwierdzenia |
-| D5 | Repozytorium publiczne czy prywatne? | Publiczne od pierwszego dnia, z dopiskiem „w budowie” | Na darmowym planie GitHuba strona pokazowa i ochrona gałęzi głównej działają tylko w publicznych repozytoriach | do potwierdzenia |
-| D6 | Gdzie są dane? | Etapy 1–6: w przeglądarce użytkownika. Od etapu 7: własny serwer w jednym kontenerze | Szybki start bez serwera, potem praca zespołowa | do potwierdzenia |
-| D7 | Skąd AI w aplikacji? | Użytkownik podaje własny klucz API; na start Claude, później lokalny model przez Ollamę | Koszt i dane są pod kontrolą użytkownika | do potwierdzenia |
-| D8 | Kto przetestuje? | 3 osoby spoza projektu, w tym jedna bez znajomości BPMN | Bez nich nie wiadomo, czy procedura jest zrozumiała | do potwierdzenia |
+| D1 | Dla kogo jest pierwsza wersja? | Specjalista jakości lub właściciel procesu w polskiej firmie 20–250 osób | Duże firmy mają już ADONIS, Signavio lub ARIS | potwierdzona 31.12.2026 |
+| D2 | Jaki jest cel projektu? | Otwarty projekt, z możliwością płatnego hostingu później | Nie zamyka żadnej drogi | potwierdzona 31.12.2026 |
+| D3 | Jak się nazywa? | Nazwa do zmiany. Do czasu wyboru używamy roboczej „Nurt” | Właściciel projektu szuka innej nazwy; propozycje są w `docs/SPEC.md`, pytanie O1 | otwarta, wybór przed etapem 1 |
+| D4 | Jaka licencja? | Apache-2.0 | Zachęca firmy i obejmuje patenty; zgodna z licencjami użytych bibliotek MIT | potwierdzona 31.12.2026 |
+| D5 | Repozytorium publiczne czy prywatne? | Prywatne w etapie 0. Publiczne przed etapem 1, z dopiskiem „w budowie” | Na darmowym planie GitHuba strona pokazowa i ochrona gałęzi głównej działają tylko w publicznych repozytoriach, a wymaga ich bramka etapu 1 | potwierdzona 31.12.2026 |
+| D6 | Gdzie są dane? | Etapy 1–6: w przeglądarce użytkownika. Od etapu 7: własny serwer w jednym kontenerze | Szybki start bez serwera, potem praca zespołowa | potwierdzona 31.12.2026 |
+| D7 | Skąd AI w aplikacji? | Użytkownik podaje własny klucz API; na start Claude, później lokalny model przez Ollamę | Koszt i dane są pod kontrolą użytkownika | potwierdzona 31.12.2026 |
+| D8 | Kto przetestuje? | 3 osoby spoza projektu, w tym jedna bez znajomości BPMN | Bez nich nie wiadomo, czy procedura jest zrozumiała | potwierdzona 31.12.2026 |
+
+## Decyzje z wywiadu
+
+Podjęte 31.12.2026 w etapie 0.
+
+| Nr | Pytanie | Decyzja | Dlaczego |
+| --- | --- | --- | --- |
+| D9 | Kto modeluje? | Najczęściej jedna osoba za całą firmę | Właściciele procesów czytają, rozstrzygają i zatwierdzają |
+| D10 | Jak pracownik czyta procedurę? | Do etapu 6 z pliku, od etapu 7 na serwerze firmy, po zalogowaniu | Mniej starych wersji w obiegu i mniejsze ryzyko wycieku |
+| D11 | Jak często przegląd? | Domyślnie co 12 miesięcy, właściciel może to zmienić | Pasuje do rocznych audytów |
+| D12 | Statusy bez serwera? | Tylko „szkic” i „gotowy”. Zatwierdzanie dopiero z kontami, od etapu 7 | Bez kont nie da się potwierdzić, kto zatwierdził |
+| D13 | Czy można pominąć błąd strażnika? | Nie. Ostrzeżenie można pominąć z powodem, wskazówkę bez powodu | Zatwierdzona procedura nie może mieć znanego błędu |
+| D14 | Czy autor może zatwierdzić własny proces? | Tak, jeśli jest właścicielem. Historia to pokazuje | Mała firma nie zawsze ma drugą osobę |
+| D15 | Jak zmienić zatwierdzony proces? | Przez nowy szkic. Stara wersja obowiązuje do zatwierdzenia nowej | Firma zawsze ma obowiązującą procedurę |
+| D16 | Kto widzi pełny wywiad? | Rozmówca i prowadzący badanie. Właściciel procesu i modelujący widzą cytaty podpisane rolą, a czytelnicy nic | Ludzie mówią szczerzej |
+| D17 | Czy obiecujemy anonimowość? | Nie. Przed wywiadem mówimy, że po roli można rozpoznać osobę | W małej firmie rola często oznacza jedną osobę |
+| D18 | Co zostaje po usunięciu wywiadu? | Sama decyzja z dopiskiem „źródło usunięte”. Dziennik nigdy nie zawiera cytatów | Godzi prawo do usunięcia z niezmiennym dziennikiem |
+| D19 | Gdzie jest klucz API? | W pamięci karty. Zapis w przeglądarce tylko za zgodą | Mniejsze ryzyko wycieku |
+| D20 | Co działa bez internetu? | Wszystko poza AI w chmurze i pracą z serwerem | Praca nie zależy od zasięgu |
+| D21 | Jakie przeglądarki? | Dwie ostatnie wersje Chrome, Edge, Firefox i Safari. Rysowanie na komputerze, czytanie i zatwierdzanie także na telefonie | Pokrywa typową firmę |
+| D22 | Po czym poznamy sukces 1.0? | Pracownik rozumie proces, a obca osoba sama uruchamia aplikację | Obie rzeczy da się zmierzyć |
+| D23 | Pierwszy prawdziwy proces? | Zakup | Ma progi kwotowe i kilka ról |
+| D24 | Co, gdy strażnik nie zdoła sprawdzić diagramu? | Blokuje to zatwierdzenie tak jak błąd | Nie zatwierdzamy tego, czego nie sprawdzono |
+| D25 | Kto akceptuje wklejone notatki z rozmowy? | Rozmówca, tak jak przy wywiadzie | Ta sama ochrona niezależnie od sposobu zebrania relacji |
+| D26 | Czy wywiady są w kopii zapasowej? | Tak, w zaszyfrowanej. Rozmówca wie, że osoba zarządzająca serwerem ma techniczny dostęp | Nic nie ginie po awarii |
+| D27 | Czyj klucz AI działa w wywiadzie przez link? | Klucz firmy zapisany na serwerze, z limitem użycia | Rozmówca nie ma własnego klucza |
 
 ## Decyzje techniczne
 
