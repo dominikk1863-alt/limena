@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_a12" targetNamespace="https://przyklad.pl/bpmn" exporter="strażnik-metody-testy" exporterVersion="1.0">
+  <bpmn:collaboration id="Wspolpraca_a12">
+    <bpmn:participant id="Firma" name="Firma" processRef="Proces_Firma" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proces_Firma" name="Firma: rekrutacja" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Nowy pracownik potrzebny">
+      <bpmn:outgoing>Przeplyw_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="K1" name="Opis stanowiska">
+      <bpmn:incoming>Przeplyw_1</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K2" name="Akceptacja budżetu">
+      <bpmn:incoming>Przeplyw_2</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K3" name="Przygotowanie ogłoszenia">
+      <bpmn:incoming>Przeplyw_3</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K4" name="Publikacja ogłoszenia">
+      <bpmn:incoming>Przeplyw_4</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K5" name="Zebranie aplikacji">
+      <bpmn:incoming>Przeplyw_5</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K6" name="Selekcja CV">
+      <bpmn:incoming>Przeplyw_6</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K7" name="Rozmowa telefoniczna">
+      <bpmn:incoming>Przeplyw_7</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K8" name="Test wiedzy">
+      <bpmn:incoming>Przeplyw_8</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K9" name="Ocena testu">
+      <bpmn:incoming>Przeplyw_9</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K10" name="Zaproszenie na spotkanie">
+      <bpmn:incoming>Przeplyw_10</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K11" name="Spotkanie z kierownikiem">
+      <bpmn:incoming>Przeplyw_11</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K12" name="Notatka ze spotkania">
+      <bpmn:incoming>Przeplyw_12</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K13" name="Spotkanie z zespołem">
+      <bpmn:incoming>Przeplyw_13</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K14" name="Zebranie opinii zespołu">
+      <bpmn:incoming>Przeplyw_14</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K15" name="Sprawdzenie referencji">
+      <bpmn:incoming>Przeplyw_15</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K16" name="Porównanie kandydatów">
+      <bpmn:incoming>Przeplyw_16</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_17</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K17" name="Wybór kandydata">
+      <bpmn:incoming>Przeplyw_17</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_18</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K18" name="Ustalenie wynagrodzenia">
+      <bpmn:incoming>Przeplyw_18</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_19</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K19" name="Przygotowanie oferty">
+      <bpmn:incoming>Przeplyw_19</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K20" name="Przekazanie oferty">
+      <bpmn:incoming>Przeplyw_20</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_21</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K21" name="Negocjacja warunków">
+      <bpmn:incoming>Przeplyw_21</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_22</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K22" name="Przygotowanie umowy">
+      <bpmn:incoming>Przeplyw_22</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_23</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K23" name="Podpisanie umowy">
+      <bpmn:incoming>Przeplyw_23</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_24</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K24" name="Skierowanie na badania">
+      <bpmn:incoming>Przeplyw_24</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_25</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K25" name="Zamówienie sprzętu">
+      <bpmn:incoming>Przeplyw_25</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_26</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K26" name="Założenie kont">
+      <bpmn:incoming>Przeplyw_26</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_27</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K27" name="Szkolenie BHP">
+      <bpmn:incoming>Przeplyw_27</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_28</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K28" name="Przygotowanie stanowiska">
+      <bpmn:incoming>Przeplyw_28</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_29</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K29" name="Powitanie pracownika">
+      <bpmn:incoming>Przeplyw_29</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_30</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K30" name="Rozmowa po pierwszym dniu">
+      <bpmn:incoming>Przeplyw_30</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_31</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="K31" name="Zamknięcie rekrutacji">
+      <bpmn:incoming>Przeplyw_31</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_32</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Koniec" name="Pracownik zatrudniony">
+      <bpmn:incoming>Przeplyw_32</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Przeplyw_1" sourceRef="Start" targetRef="K1" />
+    <bpmn:sequenceFlow id="Przeplyw_2" sourceRef="K1" targetRef="K2" />
+    <bpmn:sequenceFlow id="Przeplyw_3" sourceRef="K2" targetRef="K3" />
+    <bpmn:sequenceFlow id="Przeplyw_4" sourceRef="K3" targetRef="K4" />
+    <bpmn:sequenceFlow id="Przeplyw_5" sourceRef="K4" targetRef="K5" />
+    <bpmn:sequenceFlow id="Przeplyw_6" sourceRef="K5" targetRef="K6" />
+    <bpmn:sequenceFlow id="Przeplyw_7" sourceRef="K6" targetRef="K7" />
+    <bpmn:sequenceFlow id="Przeplyw_8" sourceRef="K7" targetRef="K8" />
+    <bpmn:sequenceFlow id="Przeplyw_9" sourceRef="K8" targetRef="K9" />
+    <bpmn:sequenceFlow id="Przeplyw_10" sourceRef="K9" targetRef="K10" />
+    <bpmn:sequenceFlow id="Przeplyw_11" sourceRef="K10" targetRef="K11" />
+    <bpmn:sequenceFlow id="Przeplyw_12" sourceRef="K11" targetRef="K12" />
+    <bpmn:sequenceFlow id="Przeplyw_13" sourceRef="K12" targetRef="K13" />
+    <bpmn:sequenceFlow id="Przeplyw_14" sourceRef="K13" targetRef="K14" />
+    <bpmn:sequenceFlow id="Przeplyw_15" sourceRef="K14" targetRef="K15" />
+    <bpmn:sequenceFlow id="Przeplyw_16" sourceRef="K15" targetRef="K16" />
+    <bpmn:sequenceFlow id="Przeplyw_17" sourceRef="K16" targetRef="K17" />
+    <bpmn:sequenceFlow id="Przeplyw_18" sourceRef="K17" targetRef="K18" />
+    <bpmn:sequenceFlow id="Przeplyw_19" sourceRef="K18" targetRef="K19" />
+    <bpmn:sequenceFlow id="Przeplyw_20" sourceRef="K19" targetRef="K20" />
+    <bpmn:sequenceFlow id="Przeplyw_21" sourceRef="K20" targetRef="K21" />
+    <bpmn:sequenceFlow id="Przeplyw_22" sourceRef="K21" targetRef="K22" />
+    <bpmn:sequenceFlow id="Przeplyw_23" sourceRef="K22" targetRef="K23" />
+    <bpmn:sequenceFlow id="Przeplyw_24" sourceRef="K23" targetRef="K24" />
+    <bpmn:sequenceFlow id="Przeplyw_25" sourceRef="K24" targetRef="K25" />
+    <bpmn:sequenceFlow id="Przeplyw_26" sourceRef="K25" targetRef="K26" />
+    <bpmn:sequenceFlow id="Przeplyw_27" sourceRef="K26" targetRef="K27" />
+    <bpmn:sequenceFlow id="Przeplyw_28" sourceRef="K27" targetRef="K28" />
+    <bpmn:sequenceFlow id="Przeplyw_29" sourceRef="K28" targetRef="K29" />
+    <bpmn:sequenceFlow id="Przeplyw_30" sourceRef="K29" targetRef="K30" />
+    <bpmn:sequenceFlow id="Przeplyw_31" sourceRef="K30" targetRef="K31" />
+    <bpmn:sequenceFlow id="Przeplyw_32" sourceRef="K31" targetRef="Koniec" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_a12">
+    <bpmndi:BPMNPlane id="Plan_a12" bpmnElement="Wspolpraca_a12">
+      <bpmndi:BPMNShape id="Firma_di" bpmnElement="Firma" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="5030" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="272" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K1_di" bpmnElement="K1">
+        <dc:Bounds x="390" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K2_di" bpmnElement="K2">
+        <dc:Bounds x="540" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K3_di" bpmnElement="K3">
+        <dc:Bounds x="690" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K4_di" bpmnElement="K4">
+        <dc:Bounds x="840" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K5_di" bpmnElement="K5">
+        <dc:Bounds x="990" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K6_di" bpmnElement="K6">
+        <dc:Bounds x="1140" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K7_di" bpmnElement="K7">
+        <dc:Bounds x="1290" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K8_di" bpmnElement="K8">
+        <dc:Bounds x="1440" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K9_di" bpmnElement="K9">
+        <dc:Bounds x="1590" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K10_di" bpmnElement="K10">
+        <dc:Bounds x="1740" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K11_di" bpmnElement="K11">
+        <dc:Bounds x="1890" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K12_di" bpmnElement="K12">
+        <dc:Bounds x="2040" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K13_di" bpmnElement="K13">
+        <dc:Bounds x="2190" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K14_di" bpmnElement="K14">
+        <dc:Bounds x="2340" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K15_di" bpmnElement="K15">
+        <dc:Bounds x="2490" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K16_di" bpmnElement="K16">
+        <dc:Bounds x="2640" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K17_di" bpmnElement="K17">
+        <dc:Bounds x="2790" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K18_di" bpmnElement="K18">
+        <dc:Bounds x="2940" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K19_di" bpmnElement="K19">
+        <dc:Bounds x="3090" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K20_di" bpmnElement="K20">
+        <dc:Bounds x="3240" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K21_di" bpmnElement="K21">
+        <dc:Bounds x="3390" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K22_di" bpmnElement="K22">
+        <dc:Bounds x="3540" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K23_di" bpmnElement="K23">
+        <dc:Bounds x="3690" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K24_di" bpmnElement="K24">
+        <dc:Bounds x="3840" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K25_di" bpmnElement="K25">
+        <dc:Bounds x="3990" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K26_di" bpmnElement="K26">
+        <dc:Bounds x="4140" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K27_di" bpmnElement="K27">
+        <dc:Bounds x="4290" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K28_di" bpmnElement="K28">
+        <dc:Bounds x="4440" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K29_di" bpmnElement="K29">
+        <dc:Bounds x="4590" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K30_di" bpmnElement="K30">
+        <dc:Bounds x="4740" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="K31_di" bpmnElement="K31">
+        <dc:Bounds x="4890" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Koniec_di" bpmnElement="Koniec">
+        <dc:Bounds x="5072" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Przeplyw_1_di" bpmnElement="Przeplyw_1">
+        <di:waypoint x="308" y="150" />
+        <di:waypoint x="390" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_2_di" bpmnElement="Przeplyw_2">
+        <di:waypoint x="490" y="150" />
+        <di:waypoint x="540" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_3_di" bpmnElement="Przeplyw_3">
+        <di:waypoint x="640" y="150" />
+        <di:waypoint x="690" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_4_di" bpmnElement="Przeplyw_4">
+        <di:waypoint x="790" y="150" />
+        <di:waypoint x="840" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_5_di" bpmnElement="Przeplyw_5">
+        <di:waypoint x="940" y="150" />
+        <di:waypoint x="990" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_6_di" bpmnElement="Przeplyw_6">
+        <di:waypoint x="1090" y="150" />
+        <di:waypoint x="1140" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_7_di" bpmnElement="Przeplyw_7">
+        <di:waypoint x="1240" y="150" />
+        <di:waypoint x="1290" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_8_di" bpmnElement="Przeplyw_8">
+        <di:waypoint x="1390" y="150" />
+        <di:waypoint x="1440" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_9_di" bpmnElement="Przeplyw_9">
+        <di:waypoint x="1540" y="150" />
+        <di:waypoint x="1590" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_10_di" bpmnElement="Przeplyw_10">
+        <di:waypoint x="1690" y="150" />
+        <di:waypoint x="1740" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_11_di" bpmnElement="Przeplyw_11">
+        <di:waypoint x="1840" y="150" />
+        <di:waypoint x="1890" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_12_di" bpmnElement="Przeplyw_12">
+        <di:waypoint x="1990" y="150" />
+        <di:waypoint x="2040" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_13_di" bpmnElement="Przeplyw_13">
+        <di:waypoint x="2140" y="150" />
+        <di:waypoint x="2190" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_14_di" bpmnElement="Przeplyw_14">
+        <di:waypoint x="2290" y="150" />
+        <di:waypoint x="2340" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_15_di" bpmnElement="Przeplyw_15">
+        <di:waypoint x="2440" y="150" />
+        <di:waypoint x="2490" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_16_di" bpmnElement="Przeplyw_16">
+        <di:waypoint x="2590" y="150" />
+        <di:waypoint x="2640" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_17_di" bpmnElement="Przeplyw_17">
+        <di:waypoint x="2740" y="150" />
+        <di:waypoint x="2790" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_18_di" bpmnElement="Przeplyw_18">
+        <di:waypoint x="2890" y="150" />
+        <di:waypoint x="2940" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_19_di" bpmnElement="Przeplyw_19">
+        <di:waypoint x="3040" y="150" />
+        <di:waypoint x="3090" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_20_di" bpmnElement="Przeplyw_20">
+        <di:waypoint x="3190" y="150" />
+        <di:waypoint x="3240" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_21_di" bpmnElement="Przeplyw_21">
+        <di:waypoint x="3340" y="150" />
+        <di:waypoint x="3390" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_22_di" bpmnElement="Przeplyw_22">
+        <di:waypoint x="3490" y="150" />
+        <di:waypoint x="3540" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_23_di" bpmnElement="Przeplyw_23">
+        <di:waypoint x="3640" y="150" />
+        <di:waypoint x="3690" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_24_di" bpmnElement="Przeplyw_24">
+        <di:waypoint x="3790" y="150" />
+        <di:waypoint x="3840" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_25_di" bpmnElement="Przeplyw_25">
+        <di:waypoint x="3940" y="150" />
+        <di:waypoint x="3990" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_26_di" bpmnElement="Przeplyw_26">
+        <di:waypoint x="4090" y="150" />
+        <di:waypoint x="4140" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_27_di" bpmnElement="Przeplyw_27">
+        <di:waypoint x="4240" y="150" />
+        <di:waypoint x="4290" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_28_di" bpmnElement="Przeplyw_28">
+        <di:waypoint x="4390" y="150" />
+        <di:waypoint x="4440" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_29_di" bpmnElement="Przeplyw_29">
+        <di:waypoint x="4540" y="150" />
+        <di:waypoint x="4590" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_30_di" bpmnElement="Przeplyw_30">
+        <di:waypoint x="4690" y="150" />
+        <di:waypoint x="4740" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_31_di" bpmnElement="Przeplyw_31">
+        <di:waypoint x="4840" y="150" />
+        <di:waypoint x="4890" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_32_di" bpmnElement="Przeplyw_32">
+        <di:waypoint x="4990" y="150" />
+        <di:waypoint x="5072" y="150" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

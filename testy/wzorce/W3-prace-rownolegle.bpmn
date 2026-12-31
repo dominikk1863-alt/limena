@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_w3" targetNamespace="https://przyklad.pl/bpmn" exporter="strażnik-metody-testy" exporterVersion="1.0">
+  <bpmn:collaboration id="Wspolpraca_w3">
+    <bpmn:participant id="Firma" name="Firma" processRef="Proces_Firma" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proces_Firma" name="Firma: wdrożenie pracownika" isExecutable="false">
+    <bpmn:laneSet id="Tory_Firma">
+      <bpmn:lane id="Tor_Firma_1" name="Kadry">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Rozdziel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Badania</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Polacz</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Powitanie</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Koniec</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Tor_Firma_2" name="IT">
+        <bpmn:flowNodeRef>Sprzet</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Umowa podpisana">
+      <bpmn:outgoing>Przeplyw_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:parallelGateway id="Rozdziel">
+      <bpmn:incoming>Przeplyw_1</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_2</bpmn:outgoing>
+      <bpmn:outgoing>Przeplyw_6</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="Badania" name="Skierowanie na badania">
+      <bpmn:incoming>Przeplyw_2</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Sprzet" name="Przygotowanie sprzętu">
+      <bpmn:incoming>Przeplyw_6</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="Polacz">
+      <bpmn:incoming>Przeplyw_3</bpmn:incoming>
+      <bpmn:incoming>Przeplyw_7</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_4</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="Powitanie" name="Szkolenie wprowadzające">
+      <bpmn:incoming>Przeplyw_4</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Koniec" name="Pracownik gotowy do pracy">
+      <bpmn:incoming>Przeplyw_5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Przeplyw_1" sourceRef="Start" targetRef="Rozdziel" />
+    <bpmn:sequenceFlow id="Przeplyw_2" sourceRef="Rozdziel" targetRef="Badania" />
+    <bpmn:sequenceFlow id="Przeplyw_3" sourceRef="Badania" targetRef="Polacz" />
+    <bpmn:sequenceFlow id="Przeplyw_4" sourceRef="Polacz" targetRef="Powitanie" />
+    <bpmn:sequenceFlow id="Przeplyw_5" sourceRef="Powitanie" targetRef="Koniec" />
+    <bpmn:sequenceFlow id="Przeplyw_6" sourceRef="Rozdziel" targetRef="Sprzet" />
+    <bpmn:sequenceFlow id="Przeplyw_7" sourceRef="Sprzet" targetRef="Polacz" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_w3">
+    <bpmndi:BPMNPlane id="Plan_w3" bpmnElement="Wspolpraca_w3">
+      <bpmndi:BPMNShape id="Firma_di" bpmnElement="Firma" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1160" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tor_Firma_1_di" bpmnElement="Tor_Firma_1" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1130" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tor_Firma_2_di" bpmnElement="Tor_Firma_2" isHorizontal="true">
+        <dc:Bounds x="190" y="220" width="1130" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="302" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Rozdziel_di" bpmnElement="Rozdziel">
+        <dc:Bounds x="445" y="125" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Badania_di" bpmnElement="Badania">
+        <dc:Bounds x="570" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sprzet_di" bpmnElement="Sprzet">
+        <dc:Bounds x="570" y="250" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Polacz_di" bpmnElement="Polacz">
+        <dc:Bounds x="745" y="125" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Powitanie_di" bpmnElement="Powitanie">
+        <dc:Bounds x="870" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Koniec_di" bpmnElement="Koniec">
+        <dc:Bounds x="1052" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Przeplyw_1_di" bpmnElement="Przeplyw_1">
+        <di:waypoint x="338" y="150" />
+        <di:waypoint x="445" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_2_di" bpmnElement="Przeplyw_2">
+        <di:waypoint x="495" y="150" />
+        <di:waypoint x="570" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_3_di" bpmnElement="Przeplyw_3">
+        <di:waypoint x="670" y="150" />
+        <di:waypoint x="745" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_4_di" bpmnElement="Przeplyw_4">
+        <di:waypoint x="795" y="150" />
+        <di:waypoint x="870" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_5_di" bpmnElement="Przeplyw_5">
+        <di:waypoint x="970" y="150" />
+        <di:waypoint x="1052" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_6_di" bpmnElement="Przeplyw_6">
+        <di:waypoint x="470" y="175" />
+        <di:waypoint x="470" y="290" />
+        <di:waypoint x="570" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_7_di" bpmnElement="Przeplyw_7">
+        <di:waypoint x="670" y="290" />
+        <di:waypoint x="770" y="290" />
+        <di:waypoint x="770" y="175" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_w1" targetNamespace="https://przyklad.pl/bpmn" exporter="strażnik-metody-testy" exporterVersion="1.0">
+  <bpmn:collaboration id="Wspolpraca_w1">
+    <bpmn:participant id="Firma" name="Firma" processRef="Proces_Firma" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proces_Firma" name="Firma: zakup" isExecutable="false">
+    <bpmn:laneSet id="Tory_Firma">
+      <bpmn:lane id="Tor_Firma_1" name="Pracownik">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Wniosek</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Tor_Firma_2" name="Kierownik">
+        <bpmn:flowNodeRef>Ocena</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Decyzja</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>KoniecNie</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Tor_Firma_3" name="Dział zakupów">
+        <bpmn:flowNodeRef>Zamow</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>KoniecTak</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Potrzeba zakupu zgłoszona">
+      <bpmn:outgoing>Przeplyw_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Wniosek" name="Przygotowanie wniosku zakupowego">
+      <bpmn:incoming>Przeplyw_1</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Ocena" name="Ocena wniosku">
+      <bpmn:incoming>Przeplyw_2</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Decyzja" name="Wniosek uzasadniony?" default="Przeplyw_6">
+      <bpmn:incoming>Przeplyw_3</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_4</bpmn:outgoing>
+      <bpmn:outgoing>Przeplyw_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Zamow" name="Złożenie zamówienia u dostawcy">
+      <bpmn:incoming>Przeplyw_4</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="KoniecTak" name="Towar zamówiony">
+      <bpmn:incoming>Przeplyw_5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="KoniecNie" name="Wniosek odrzucony">
+      <bpmn:incoming>Przeplyw_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Przeplyw_1" sourceRef="Start" targetRef="Wniosek" />
+    <bpmn:sequenceFlow id="Przeplyw_2" sourceRef="Wniosek" targetRef="Ocena" />
+    <bpmn:sequenceFlow id="Przeplyw_3" sourceRef="Ocena" targetRef="Decyzja" />
+    <bpmn:sequenceFlow id="Przeplyw_4" name="Tak" sourceRef="Decyzja" targetRef="Zamow">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">uzasadniony = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Przeplyw_5" sourceRef="Zamow" targetRef="KoniecTak" />
+    <bpmn:sequenceFlow id="Przeplyw_6" name="Nie" sourceRef="Decyzja" targetRef="KoniecNie" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_w1">
+    <bpmndi:BPMNPlane id="Plan_w1" bpmnElement="Wspolpraca_w1">
+      <bpmndi:BPMNShape id="Firma_di" bpmnElement="Firma" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1160" height="420" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tor_Firma_1_di" bpmnElement="Tor_Firma_1" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1130" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tor_Firma_2_di" bpmnElement="Tor_Firma_2" isHorizontal="true">
+        <dc:Bounds x="190" y="220" width="1130" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tor_Firma_3_di" bpmnElement="Tor_Firma_3" isHorizontal="true">
+        <dc:Bounds x="190" y="360" width="1130" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="302" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Wniosek_di" bpmnElement="Wniosek">
+        <dc:Bounds x="420" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ocena_di" bpmnElement="Ocena">
+        <dc:Bounds x="570" y="250" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Decyzja_di" bpmnElement="Decyzja" isMarkerVisible="true">
+        <dc:Bounds x="745" y="265" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Zamow_di" bpmnElement="Zamow">
+        <dc:Bounds x="870" y="390" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="KoniecTak_di" bpmnElement="KoniecTak">
+        <dc:Bounds x="1052" y="412" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="KoniecNie_di" bpmnElement="KoniecNie">
+        <dc:Bounds x="1052" y="272" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Przeplyw_1_di" bpmnElement="Przeplyw_1">
+        <di:waypoint x="338" y="150" />
+        <di:waypoint x="420" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_2_di" bpmnElement="Przeplyw_2">
+        <di:waypoint x="520" y="150" />
+        <di:waypoint x="545" y="150" />
+        <di:waypoint x="545" y="290" />
+        <di:waypoint x="570" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_3_di" bpmnElement="Przeplyw_3">
+        <di:waypoint x="670" y="290" />
+        <di:waypoint x="745" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_4_di" bpmnElement="Przeplyw_4">
+        <di:waypoint x="770" y="315" />
+        <di:waypoint x="770" y="430" />
+        <di:waypoint x="870" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_5_di" bpmnElement="Przeplyw_5">
+        <di:waypoint x="970" y="430" />
+        <di:waypoint x="1052" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_6_di" bpmnElement="Przeplyw_6">
+        <di:waypoint x="795" y="290" />
+        <di:waypoint x="1052" y="290" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

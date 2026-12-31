@@ -1,0 +1,17 @@
+# prywatne materiały: książka, procedury firmowe, notatki z rozmów
+prywatne/
+
+# klucze i ustawienia lokalne
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+
+# wyniki pracy narzędzi
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.DS_Store

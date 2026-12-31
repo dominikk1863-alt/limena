@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_a15" targetNamespace="https://przyklad.pl/bpmn" exporter="strażnik-metody-testy" exporterVersion="1.0">
+  <bpmn:collaboration id="Wspolpraca_a15">
+    <bpmn:participant id="Firma" name="Firma" processRef="Proces_Firma" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proces_Firma" name="Firma: faktura" isExecutable="false">
+    <bpmn:laneSet id="Tory_Firma">
+      <bpmn:lane id="Tor_Firma_1" name="Sekretariat">
+        <bpmn:flowNodeRef>Start1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Skan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Koniec1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Tor_Firma_2" name="Księgowość">
+        <bpmn:flowNodeRef>Start2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Ksieg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Koniec2</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start1" name="Faktura otrzymana">
+      <bpmn:outgoing>Przeplyw_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Skan" name="Skanowanie faktury">
+      <bpmn:incoming>Przeplyw_1</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Koniec1" name="Faktura zeskanowana">
+      <bpmn:incoming>Przeplyw_2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start2" name="Skan faktury dostępny">
+      <bpmn:outgoing>Przeplyw_3</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Ksieg" name="Księgowanie faktury">
+      <bpmn:incoming>Przeplyw_3</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Koniec2" name="Faktura zaksięgowana">
+      <bpmn:incoming>Przeplyw_4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Przeplyw_1" sourceRef="Start1" targetRef="Skan" />
+    <bpmn:sequenceFlow id="Przeplyw_2" sourceRef="Skan" targetRef="Koniec1" />
+    <bpmn:sequenceFlow id="Przeplyw_3" sourceRef="Start2" targetRef="Ksieg" />
+    <bpmn:sequenceFlow id="Przeplyw_4" sourceRef="Ksieg" targetRef="Koniec2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_a15">
+    <bpmndi:BPMNPlane id="Plan_a15" bpmnElement="Wspolpraca_a15">
+      <bpmndi:BPMNShape id="Firma_di" bpmnElement="Firma" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="860" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tor_Firma_1_di" bpmnElement="Tor_Firma_1" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="830" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Tor_Firma_2_di" bpmnElement="Tor_Firma_2" isHorizontal="true">
+        <dc:Bounds x="190" y="220" width="830" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start1_di" bpmnElement="Start1">
+        <dc:Bounds x="302" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Skan_di" bpmnElement="Skan">
+        <dc:Bounds x="420" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Koniec1_di" bpmnElement="Koniec1">
+        <dc:Bounds x="602" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start2_di" bpmnElement="Start2">
+        <dc:Bounds x="452" y="272" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ksieg_di" bpmnElement="Ksieg">
+        <dc:Bounds x="570" y="250" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Koniec2_di" bpmnElement="Koniec2">
+        <dc:Bounds x="752" y="272" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Przeplyw_1_di" bpmnElement="Przeplyw_1">
+        <di:waypoint x="338" y="150" />
+        <di:waypoint x="420" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_2_di" bpmnElement="Przeplyw_2">
+        <di:waypoint x="520" y="150" />
+        <di:waypoint x="602" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_3_di" bpmnElement="Przeplyw_3">
+        <di:waypoint x="488" y="290" />
+        <di:waypoint x="570" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_4_di" bpmnElement="Przeplyw_4">
+        <di:waypoint x="670" y="290" />
+        <di:waypoint x="752" y="290" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

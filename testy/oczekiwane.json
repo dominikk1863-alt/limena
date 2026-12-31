@@ -1,0 +1,70 @@
+{
+  "opis": "Numery reguł z docs/METODA.md, które musi zgłosić strażnik. Pusta lista: żadna reguła nie może się odezwać.",
+  "pliki": {
+    "wzorce/W1-wniosek-zakupowy.bpmn": [],
+    "wzorce/W2-oczekiwanie-z-limitem.bpmn": [],
+    "wzorce/W3-prace-rownolegle.bpmn": [],
+    "wzorce/W4-sciezki-schodza-sie-bez-bramki.bpmn": [],
+    "wzorce/W5-zamowienie-od-klienta.bpmn": [],
+    "antyprzyklady/A01-luka-w-przeplywie.bpmn": [
+      "R01"
+    ],
+    "antyprzyklady/A02-komunikat-miedzy-torami.bpmn": [
+      "R02"
+    ],
+    "antyprzyklady/A03-przeplyw-miedzy-basenami.bpmn": [
+      "R03"
+    ],
+    "antyprzyklady/A04-rozdzielenie-bez-synchronizacji.bpmn": [
+      "R04"
+    ],
+    "antyprzyklady/A05-rownolegle-zamkniete-bramka-xor.bpmn": [
+      "R05"
+    ],
+    "antyprzyklady/A06-xor-zamkniety-bramka-and.bpmn": [
+      "R06"
+    ],
+    "antyprzyklady/A07-or-zamkniety-bramka-and.bpmn": [
+      "R07"
+    ],
+    "antyprzyklady/A08-warunki-z-luka.bpmn": [
+      "R08"
+    ],
+    "antyprzyklady/A09-bramka-bez-pytania-i-odpowiedzi.bpmn": [
+      "R09"
+    ],
+    "antyprzyklady/A10-nazwy-ktore-myla.bpmn": [
+      "R10"
+    ],
+    "antyprzyklady/A11-podwojna-wysylka.bpmn": [
+      "R11"
+    ],
+    "antyprzyklady/A12-za-duzy-model.bpmn": [
+      "R12"
+    ],
+    "antyprzyklady/A13-czekanie-bez-limitu-czasu.bpmn": [
+      "R13"
+    ],
+    "antyprzyklady/A14-komunikat-do-krawedzi-basenu.bpmn": [
+      "R14"
+    ],
+    "antyprzyklady/A15-tory-jak-osobne-procesy.bpmn": [
+      "R15"
+    ],
+    "antyprzyklady/A16-eskalacja-bez-obslugi.bpmn": [
+      "R16"
+    ],
+    "antyprzyklady/A17-dwa-rodzaje-znaku-xor.bpmn": [
+      "R17"
+    ],
+    "antyprzyklady/A18-przerwanie-zamiast-konca.bpmn": [
+      "R18"
+    ],
+    "antyprzyklady/A19-przeplyw-przez-granice-podprocesu.bpmn": [
+      "R19"
+    ],
+    "antyprzyklady/A20-podproces-czeka-na-komunikat.bpmn": [
+      "R20"
+    ]
+  }
+}

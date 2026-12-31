@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_a13" targetNamespace="https://przyklad.pl/bpmn" exporter="strażnik-metody-testy" exporterVersion="1.0">
+  <bpmn:collaboration id="Wspolpraca_a13">
+    <bpmn:participant id="Firma" name="Firma" processRef="Proces_Firma" />
+    <bpmn:participant id="Klient" name="Klient" />
+    <bpmn:messageFlow id="Komunikat_1" name="Prośba o adres" sourceRef="Pytanie" targetRef="Klient" />
+    <bpmn:messageFlow id="Komunikat_2" name="Adres dostawy" sourceRef="Klient" targetRef="Odbierz" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proces_Firma" name="Firma: dane do wysyłki" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Zamówienie opłacone">
+      <bpmn:outgoing>Przeplyw_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sendTask id="Pytanie" name="Wysłanie prośby o adres">
+      <bpmn:incoming>Przeplyw_1</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="Odbierz" name="Odebranie adresu dostawy">
+      <bpmn:incoming>Przeplyw_2</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_3</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:userTask id="Wyslij" name="Wysyłka towaru">
+      <bpmn:incoming>Przeplyw_3</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Koniec" name="Towar wysłany">
+      <bpmn:incoming>Przeplyw_4</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Przeplyw_1" sourceRef="Start" targetRef="Pytanie" />
+    <bpmn:sequenceFlow id="Przeplyw_2" sourceRef="Pytanie" targetRef="Odbierz" />
+    <bpmn:sequenceFlow id="Przeplyw_3" sourceRef="Odbierz" targetRef="Wyslij" />
+    <bpmn:sequenceFlow id="Przeplyw_4" sourceRef="Wyslij" targetRef="Koniec" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_a13">
+    <bpmndi:BPMNPlane id="Plan_a13" bpmnElement="Wspolpraca_a13">
+      <bpmndi:BPMNShape id="Firma_di" bpmnElement="Firma" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="980" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="272" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pytanie_di" bpmnElement="Pytanie">
+        <dc:Bounds x="390" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Odbierz_di" bpmnElement="Odbierz">
+        <dc:Bounds x="540" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Wyslij_di" bpmnElement="Wyslij">
+        <dc:Bounds x="690" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Koniec_di" bpmnElement="Koniec">
+        <dc:Bounds x="872" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Klient_di" bpmnElement="Klient" isHorizontal="true">
+        <dc:Bounds x="160" y="260" width="980" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Przeplyw_1_di" bpmnElement="Przeplyw_1">
+        <di:waypoint x="308" y="150" />
+        <di:waypoint x="390" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_2_di" bpmnElement="Przeplyw_2">
+        <di:waypoint x="490" y="150" />
+        <di:waypoint x="540" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_3_di" bpmnElement="Przeplyw_3">
+        <di:waypoint x="640" y="150" />
+        <di:waypoint x="690" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_4_di" bpmnElement="Przeplyw_4">
+        <di:waypoint x="790" y="150" />
+        <di:waypoint x="872" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Komunikat_1_di" bpmnElement="Komunikat_1">
+        <di:waypoint x="440" y="190" />
+        <di:waypoint x="440" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Komunikat_2_di" bpmnElement="Komunikat_2">
+        <di:waypoint x="590" y="260" />
+        <di:waypoint x="590" y="190" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_a06" targetNamespace="https://przyklad.pl/bpmn" exporter="strażnik-metody-testy" exporterVersion="1.0">
+  <bpmn:collaboration id="Wspolpraca_a06">
+    <bpmn:participant id="Firma" name="Firma" processRef="Proces_Firma" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proces_Firma" name="Firma: odbiór dostawy" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Dostawa przyjechała">
+      <bpmn:outgoing>Przeplyw_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Otworz" name="Jakie kontrole są potrzebne?" default="Przeplyw_2">
+      <bpmn:incoming>Przeplyw_1</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_2</bpmn:outgoing>
+      <bpmn:outgoing>Przeplyw_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Ilosc" name="Kontrola ilości">
+      <bpmn:incoming>Przeplyw_2</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Jakosc" name="Kontrola jakości">
+      <bpmn:incoming>Przeplyw_3</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="Zamknij">
+      <bpmn:incoming>Przeplyw_4</bpmn:incoming>
+      <bpmn:incoming>Przeplyw_7</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_5</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="Protokol" name="Podpisanie protokołu odbioru">
+      <bpmn:incoming>Przeplyw_5</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Koniec" name="Dostawa odebrana">
+      <bpmn:incoming>Przeplyw_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Przeplyw_1" sourceRef="Start" targetRef="Otworz" />
+    <bpmn:sequenceFlow id="Przeplyw_2" name="Tylko ilość" sourceRef="Otworz" targetRef="Ilosc" />
+    <bpmn:sequenceFlow id="Przeplyw_3" name="Tylko jakość" sourceRef="Otworz" targetRef="Jakosc">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">towar_wrazliwy = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Przeplyw_4" sourceRef="Ilosc" targetRef="Zamknij" />
+    <bpmn:sequenceFlow id="Przeplyw_5" sourceRef="Zamknij" targetRef="Protokol" />
+    <bpmn:sequenceFlow id="Przeplyw_6" sourceRef="Protokol" targetRef="Koniec" />
+    <bpmn:sequenceFlow id="Przeplyw_7" sourceRef="Jakosc" targetRef="Zamknij" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_a06">
+    <bpmndi:BPMNPlane id="Plan_a06" bpmnElement="Wspolpraca_a06">
+      <bpmndi:BPMNShape id="Firma_di" bpmnElement="Firma" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1130" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="272" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Otworz_di" bpmnElement="Otworz" isMarkerVisible="true">
+        <dc:Bounds x="415" y="125" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ilosc_di" bpmnElement="Ilosc">
+        <dc:Bounds x="540" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Jakosc_di" bpmnElement="Jakosc">
+        <dc:Bounds x="540" y="250" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Zamknij_di" bpmnElement="Zamknij">
+        <dc:Bounds x="715" y="125" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Protokol_di" bpmnElement="Protokol">
+        <dc:Bounds x="840" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Koniec_di" bpmnElement="Koniec">
+        <dc:Bounds x="1022" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Przeplyw_1_di" bpmnElement="Przeplyw_1">
+        <di:waypoint x="308" y="150" />
+        <di:waypoint x="415" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_2_di" bpmnElement="Przeplyw_2">
+        <di:waypoint x="465" y="150" />
+        <di:waypoint x="540" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_3_di" bpmnElement="Przeplyw_3">
+        <di:waypoint x="440" y="175" />
+        <di:waypoint x="440" y="290" />
+        <di:waypoint x="540" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_4_di" bpmnElement="Przeplyw_4">
+        <di:waypoint x="640" y="150" />
+        <di:waypoint x="715" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_5_di" bpmnElement="Przeplyw_5">
+        <di:waypoint x="765" y="150" />
+        <di:waypoint x="840" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_6_di" bpmnElement="Przeplyw_6">
+        <di:waypoint x="940" y="150" />
+        <di:waypoint x="1022" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_7_di" bpmnElement="Przeplyw_7">
+        <di:waypoint x="640" y="290" />
+        <di:waypoint x="740" y="290" />
+        <di:waypoint x="740" y="175" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

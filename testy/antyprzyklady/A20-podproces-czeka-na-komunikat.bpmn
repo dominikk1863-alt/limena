@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_a20" targetNamespace="https://przyklad.pl/bpmn" exporter="strażnik-metody-testy" exporterVersion="1.0">
+  <bpmn:collaboration id="Wspolpraca_a20">
+    <bpmn:participant id="Firma" name="Firma" processRef="Proces_Firma" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proces_Firma" name="Firma: umowa" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Umowa potrzebna">
+      <bpmn:outgoing>Przeplyw_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Zebr" name="Zebranie danych do umowy">
+      <bpmn:incoming>Przeplyw_1</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:subProcess id="Pod" name="Przygotowanie umowy">
+      <bpmn:incoming>Przeplyw_4</bpmn:incoming>
+      <bpmn:outgoing>Przeplyw_5</bpmn:outgoing>
+      <bpmn:startEvent id="S1" name="Dane otrzymane">
+        <bpmn:outgoing>Przeplyw_2</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="Def_291523894" />
+      </bpmn:startEvent>
+      <bpmn:userTask id="Pis" name="Napisanie umowy">
+        <bpmn:incoming>Przeplyw_2</bpmn:incoming>
+        <bpmn:outgoing>Przeplyw_3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:endEvent id="E1" name="Umowa napisana">
+        <bpmn:incoming>Przeplyw_3</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Przeplyw_2" sourceRef="S1" targetRef="Pis" />
+      <bpmn:sequenceFlow id="Przeplyw_3" sourceRef="Pis" targetRef="E1" />
+    </bpmn:subProcess>
+    <bpmn:endEvent id="Koniec" name="Umowa gotowa">
+      <bpmn:incoming>Przeplyw_5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Przeplyw_1" sourceRef="Start" targetRef="Zebr" />
+    <bpmn:sequenceFlow id="Przeplyw_4" sourceRef="Zebr" targetRef="Pod" />
+    <bpmn:sequenceFlow id="Przeplyw_5" sourceRef="Pod" targetRef="Koniec" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_a20">
+    <bpmndi:BPMNPlane id="Plan_a20" bpmnElement="Wspolpraca_a20">
+      <bpmndi:BPMNShape id="Firma_di" bpmnElement="Firma" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1130" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="272" y="272" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Zebr_di" bpmnElement="Zebr">
+        <dc:Bounds x="390" y="250" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pod_di" bpmnElement="Pod" isExpanded="true">
+        <dc:Bounds x="530" y="100" width="420" height="240" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S1_di" bpmnElement="S1">
+        <dc:Bounds x="554" y="202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pis_di" bpmnElement="Pis">
+        <dc:Bounds x="674" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1_di" bpmnElement="E1">
+        <dc:Bounds x="842" y="202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Koniec_di" bpmnElement="Koniec">
+        <dc:Bounds x="1172" y="272" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Przeplyw_1_di" bpmnElement="Przeplyw_1">
+        <di:waypoint x="308" y="290" />
+        <di:waypoint x="390" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_2_di" bpmnElement="Przeplyw_2">
+        <di:waypoint x="590" y="220" />
+        <di:waypoint x="674" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_3_di" bpmnElement="Przeplyw_3">
+        <di:waypoint x="774" y="220" />
+        <di:waypoint x="842" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_4_di" bpmnElement="Przeplyw_4">
+        <di:waypoint x="490" y="290" />
+        <di:waypoint x="510" y="290" />
+        <di:waypoint x="510" y="220" />
+        <di:waypoint x="530" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Przeplyw_5_di" bpmnElement="Przeplyw_5">
+        <di:waypoint x="950" y="220" />
+        <di:waypoint x="1061" y="220" />
+        <di:waypoint x="1061" y="290" />
+        <di:waypoint x="1172" y="290" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
