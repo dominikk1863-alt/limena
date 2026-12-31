@@ -37,6 +37,6 @@ Zmiana planu: reguła R36 przechodzi z etapu 3 do 4.
 Kluczowe zasady: błędu strażnika nie da się pominąć, zatwierdza tylko właściciel,
 pełny wywiad widzą tylko rozmówca i prowadzący.
 Przed etapem 1: wybrać nazwę i przełączyć repozytorium na publiczne.
-Pull request: PR_URL
+Pull request: https://github.com/dominikk1863-alt/nurt/pull/1
 Pytanie na dziś: czy nazwa „Jak robimy” pasuje do produktu?
 ```
