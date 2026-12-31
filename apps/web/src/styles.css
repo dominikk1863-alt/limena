@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f4f6f6;
+  --color-surface: #ffffff;
+  --color-text: #1b2426;
+  --color-muted: #526064;
+  --color-border: #d3dadc;
+  --color-border-strong: #76858a;
+  --color-accent: #1d5c73;
+  --color-on-accent: #ffffff;
+  --color-error: #a3302a;
+  --color-warning: #765000;
+  --color-hint: #4a5a94;
+
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #12181a;
+    --color-surface: #1a2225;
+    --color-text: #e4eaeb;
+    --color-muted: #a2afb3;
+    --color-border: #303b3f;
+    --color-border-strong: #728186;
+    --color-accent: #86c3da;
+    --color-on-accent: #0d1719;
+    --color-error: #f0958c;
+    --color-warning: #ddb15e;
+    --color-hint: #a9b7ec;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: var(--text-md) / 1.5 var(--font-ui);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-name {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.language-switcher {
+  display: flex;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+}
+
+.language-switcher button {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.language-switcher button[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.home {
+  padding: var(--space-7) var(--space-5);
+}
+
+.home h1 {
+  max-width: 24ch;
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.home p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-muted);
+}
