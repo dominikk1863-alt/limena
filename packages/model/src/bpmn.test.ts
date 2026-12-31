@@ -7,24 +7,28 @@ const files = ['wzorce', 'antyprzyklady'].flatMap((directory) =>
   readdirSync(new URL(directory, root)).map((name) => `${directory}/${name}`),
 );
 
-/** Counts XML elements without bpmn-moddle, so the library cannot hide its own losses. */
-function countElements(xml: string): Record<string, number> {
-  const counts: Record<string, number> = {};
-  for (const [, name] of xml.matchAll(/<([A-Za-z][\w.:-]*)/g)) {
-    if (name) counts[name] = (counts[name] ?? 0) + 1;
-  }
-  return counts;
+/**
+ * Lists every element with its attributes and text, in any order. Works without
+ * bpmn-moddle, so the library cannot hide its own losses.
+ */
+function contents(xml: string): string[] {
+  return [...xml.matchAll(/<([A-Za-z][\w.:-]*)([^>]*?)\/?>([^<]*)/g)]
+    .map(([, name = '', attributes = '', text = '']) => {
+      const sorted = [...attributes.matchAll(/[\w.:-]+="[^"]*"/g)].map(([pair]) => pair).sort();
+      return [name, ...sorted, text.trim()].join(' ');
+    })
+    .sort();
 }
 
 describe('reading and writing .bpmn', () => {
-  it.each(files)('%s keeps every element', async (file) => {
+  it.each(files)('%s keeps every element, attribute and text', async (file) => {
     const original = readFileSync(new URL(file, root), 'utf8');
 
     const { definitions, warnings } = await readBpmn(original);
     const saved = await writeBpmn(definitions);
 
     expect(warnings).toEqual([]);
-    expect(countElements(saved)).toEqual(countElements(original));
+    expect(contents(saved)).toEqual(contents(original));
   });
 
   it('rejects a file that is not BPMN', async () => {

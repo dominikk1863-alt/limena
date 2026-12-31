@@ -19,3 +19,9 @@ it('has every text in Polish and in English', () => {
     expect(typeof text === 'string' && text.trim(), key).toBeTruthy();
   }
 });
+
+it('does not leave a text untranslated', () => {
+  const polish = new Map(flatten(pl));
+  const same = flatten(en).filter(([key, text]) => polish.get(key) === text);
+  expect(same).toEqual([]);
+});

@@ -76,11 +76,13 @@ test('sends nothing outside its own address and keeps the console empty', async 
 }) => {
   const foreign: string[] = [];
   const messages: string[] = [];
-  const own = new URL(baseURL ?? '').origin;
-  page.on('request', (request) => {
-    const url = new URL(request.url());
-    if (url.protocol !== 'data:' && url.origin !== own) foreign.push(request.url());
-  });
+  const own = new URL(baseURL ?? '').host;
+  const record = (address: string) => {
+    const { protocol, host } = new URL(address);
+    if (protocol !== 'data:' && host !== own) foreign.push(address);
+  };
+  page.on('request', (request) => record(request.url()));
+  page.on('websocket', (socket) => record(socket.url()));
   page.on('console', (message) => messages.push(message.text()));
   page.on('pageerror', (error) => messages.push(error.message));
 

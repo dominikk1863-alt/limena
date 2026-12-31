@@ -2,7 +2,7 @@ import { BpmnModdle, type ModdleElement } from 'bpmn-moddle';
 
 export interface BpmnFile {
   definitions: ModdleElement;
-  /** Problems the reader could work around. An empty list means nothing was skipped. */
+  /** Problems the reader noticed and worked around. */
   warnings: string[];
 }
 
