@@ -18,7 +18,7 @@ afterEach(() => {
 
 it('starts in Polish', () => {
   render(<App />);
-  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(pl.home.title);
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Celowo zepsuty test');
   expect(document.documentElement.lang).toBe('pl');
   expect(document.title).toBe(pl.app.title);
 });
