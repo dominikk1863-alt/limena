@@ -10,11 +10,11 @@ Kontekst: `docs/WIZJA.md`, `docs/DECYZJE.md`, `docs/PLAN.md`, `docs/SPEC.md` (po
 
 ## Polecenia
 
-Powstają w etapie 1. Do tego czasu nie ma czego uruchamiać.
-
-- Wszystko naraz: `pnpm check`
-- Reguły metody: `pnpm test:metoda`
-- Testy w przeglądarce: `pnpm e2e`
+- Wszystko naraz poza przeglądarką: `pnpm check` (formatowanie, ESLint, typy, testy, budowanie strony)
+- Same typy: `pnpm typecheck`; same testy: `pnpm test`; poprawa formatowania: `pnpm format`
+- Reguły metody: `pnpm test:metoda`. Do etapu 3 sprawdza diagramy i listę reguł, a nie same reguły.
+- Testy w przeglądarkach: `pnpm e2e`. Za pierwszym razem wcześniej `pnpm exec playwright install chromium firefox webkit`.
+- Podgląd na żywo: `pnpm dev`, adres http://localhost:5173/limena/
 
 ## Decyzje, których nie widać w kodzie
 
