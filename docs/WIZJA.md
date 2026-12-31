@@ -1,10 +1,10 @@
 # Wizja
 
-Nazwa robocza: **Nurt**.
+Nazwa: **Limena**, od łacińskiego *limen*, czyli próg.
 
 ## W jednym zdaniu
 
-Nurt zamienia rozmowy z pracownikami w sprawdzoną i zatwierdzoną procedurę: po polsku, na własnym serwerze, z czystym plikiem `.bpmn`.
+Limena zamienia rozmowy z pracownikami w sprawdzoną i zatwierdzoną procedurę: po polsku, na własnym serwerze, z czystym plikiem `.bpmn`.
 
 ## Dla kogo
 

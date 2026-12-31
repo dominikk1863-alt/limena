@@ -1,6 +1,6 @@
 ---
 name: etap
-description: Prowadzi jeden etap projektu Nurt od planu do raportu. Użycie - /etap 3
+description: Prowadzi jeden etap projektu Limena od planu do raportu. Użycie - /etap 3
 argument-hint: "[numer etapu 0-11]"
 disable-model-invocation: true
 ---

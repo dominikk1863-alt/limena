@@ -2,7 +2,7 @@
 
 Status: **zatwierdzona** przez właściciela projektu 31.12.2026.
 
-Ten dokument mówi, co aplikacja ma robić i jak to sprawdzimy. Powody decyzji są w `docs/DECYZJE.md`, reguły modelowania w `docs/METODA.md`, a kolejność prac w `docs/PLAN.md`. Pełny zakres każdego etapu jest w `prompty/`: ta specyfikacja go nie zawęża. Nazwa „Nurt” jest robocza.
+Ten dokument mówi, co aplikacja ma robić i jak to sprawdzimy. Powody decyzji są w `docs/DECYZJE.md`, reguły modelowania w `docs/METODA.md`, a kolejność prac w `docs/PLAN.md`. Pełny zakres każdego etapu jest w `prompty/`: ta specyfikacja go nie zawęża. Aplikacja nazywa się Limena.
 
 ## 1. Problem
 
@@ -434,7 +434,7 @@ Poziomy uwag: błąd (error), ostrzeżenie (warning), wskazówka (hint).
 
 | Nr | Pytanie | Rekomendacja | Rozstrzygnąć przed |
 | --- | --- | --- | --- |
-| O1 | Jak nazwać aplikację? | „Jak robimy”. 31.12.2026 `jakrobimy` nie było w npm, a domena `jakrobimy.pl` wyglądała na wolną. Inne z tym samym wynikiem: „Procesownik”, „Tok pracy”. Znaków towarowych nie sprawdzono | etapem 1, bo nazwa trafi do adresu strony |
+| O1 | Czy nazwę „Limena” można bezpiecznie zastrzec? Rejestry nie pokazały takiego znaku, ale to też nazwa miasta we Włoszech, a znaków podobnych nie sprawdzono | Zapytać rzecznika patentowego. Wcześniej zarejestrować `limena.pl` | wydaniem 0.1 |
 | O3 | Jaki poziom mają dodatkowe wymagania profili „Analiza” i „Automatyzacja”? `METODA.md` tego nie podaje | Ostrzeżenie, żeby zmiana profilu nie blokowała zatwierdzonych procedur | etapem 3 |
 | O4 | Kim będą 3 osoby do testu procedury? | Wybrać je i umówić, bez zapisywania nazwisk w repozytorium | etapem 4 |
 | O5 | Jak długo przechowywać wywiady? | Proponować usunięcie 90 dni po zatwierdzeniu procesu, a najpóźniej 12 miesięcy po akceptacji podsumowania. Skonsultować z osobą od ochrony danych, bo to dane osobowe | etapem 6 |
@@ -442,3 +442,4 @@ Poziomy uwag: błąd (error), ostrzeżenie (warning), wskazówka (hint).
 | O7 | Jak wysyłać przypomnienia o przeglądzie: tylko w aplikacji czy także e-mailem? | Na start w aplikacji. E-mail jako opcja, bo wymaga serwera poczty firmy | etapem 7 |
 | O8 | Ile czasu ma rozmówca na odpowiedzi i co, jeśli ktoś przekaże link dalej? | 14 dni na odpowiedzi, a odczyt i usunięcie tak długo, jak istnieje wywiad. Link działa w pierwszej przeglądarce, w której go otwarto. Gdy rozmówca ją zmieni, prowadzący wysyła nowy, a stary przestaje działać | etapem 7 |
 | O9 | Jak długo kosz na serwerze przechowuje szkice? | 30 dni | etapem 7 |
+| O10 | Czy zmienić nazwę repozytorium z `nurt` na `limena`? | Tak, bo trafi ona do adresu strony pokazowej | etapem 1 |
