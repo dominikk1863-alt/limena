@@ -1,0 +1,29 @@
+Limena
+Copyright 2026 autorzy projektu Limena (the Limena project authors)
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+------------------------------------------------------------------------------
+bpmn.io
+
+Limena reads and writes BPMN files with bpmn-moddle, and its diagram editor
+is planned on bpmn-js. Both come from the bpmn.io project.
+
+bpmn-moddle: Copyright (c) 2014 camunda Services GmbH, MIT License.
+https://github.com/bpmn-io/bpmn-moddle
+
+bpmn-js: Copyright (c) 2014-present Camunda Services GmbH, bpmn.io license.
+https://github.com/bpmn-io/bpmn-js
+The bpmn.io license requires the bpmn.io watermark in rendered diagrams to
+stay unchanged, fully visible and not covered by other elements.
+
+------------------------------------------------------------------------------
+BPMN MIWG test suite
+
+Compatibility is planned to be tested with reference files from the BPMN MIWG
+test suite by the BPMN Model Interchange Working Group (BPMN MIWG) and its
+contributors, licensed under the Creative Commons Attribution 3.0 Unported
+License (CC BY 3.0). The files are not part of this repository yet.
+
+https://github.com/bpmn-miwg/bpmn-miwg-test-suite
+https://creativecommons.org/licenses/by/3.0/

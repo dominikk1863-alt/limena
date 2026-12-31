@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Refuse packages published less than a day ago. Most hijacked releases are
+# caught and removed within that window.
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
