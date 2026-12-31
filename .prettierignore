@@ -1,0 +1,10 @@
+# Written by people, not formatted by tools
+*.md
+testy/
+
+pnpm-lock.yaml
+.claude/
+prywatne/
+dist/
+playwright-report/
+test-results/
