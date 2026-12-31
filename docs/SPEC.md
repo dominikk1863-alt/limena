@@ -27,7 +27,7 @@ Przykład: zakup.
 1. Modelujący zakłada proces „Zakup” i wybiera role do wysłuchania: Pracownik, Kierownik, Dział zakupów.
 2. Każdy rozmówca opowiada swoją wersję i poprawia podsumowanie.
 3. Aplikacja składa jeden szkic i pokazuje rozbieżności z cytatami z obu stron.
-4. Właściciel rozstrzyga każdą rozbieżność.
+4. Właściciel rozstrzyga rozbieżności. Nierozstrzygnięte nie blokują zatwierdzenia, ale widzi ich liczbę.
 5. Modelujący poprawia szkic i wypełnia kartę procesu, a strażnik metody wskazuje błędy.
 6. Modelujący przekazuje proces do opinii. Inni komentują.
 7. Właściciel zatwierdza proces albo odsyła go z uwagą.
@@ -56,14 +56,16 @@ Każde kryterium ma znacznik: **[T]** sprawdza test automatyczny, **[P]** sprawd
 **H2.2** Jako modelujący nie chcę stracić pracy.
 - Zakładając, że zakończyłem zmianę na diagramie, gdy natychmiast zamykam kartę i otwieram ją ponownie, wtedy widzę diagram z tą zmianą. [T]
 - Zakładając, że jestem w trakcie przeciągania lub wpisywania nazwy, gdy zamykam kartę, wtedy tracę najwyżej tę jedną niedokończoną czynność. [T]
-- Zakładając, że proces ma wcześniejsze wersje, gdy przywracam jedną z nich, wtedy ją widzę, a wersja sprzed przywrócenia nadal jest w historii zmian. [T]
+- Zakładając, że szkic ma wcześniejsze punkty zapisu, gdy przywracam jeden z nich, wtedy go widzę, a stan sprzed przywrócenia nadal jest w historii zmian. [T]
 - Zakładając, że usunąłem proces, gdy otwieram kosz, wtedy mogę go przywrócić. [T]
-- Zakładając, że w tym samym czasie proces jest otwarty w dwóch kartach, gdy zmieniam go w obu, wtedy aplikacja ostrzega i żadna zmiana nie znika bez śladu. [T]
+- Zakładając, że w tym samym czasie proces jest otwarty w dwóch kartach, gdy zmieniam go w obu, wtedy aplikacja ostrzega, a obie zmiany da się odzyskać. [T]
 
 **H2.3** Jako modelujący chcę zabrać całą bibliotekę w jednym pliku, bo dane w przeglądarce można utracić.
 - Zakładając, że mam kilka procesów, gdy zapisuję kopię i wczytuję ją w pustej przeglądarce, wtedy mam te same procesy, foldery i historię. [T]
 - Zakładając, że przeglądarka ma już procesy, gdy wczytuję kopię, wtedy żaden z nich nie zostaje nadpisany, a różniący się proces z kopii pojawia się obok jako osobny. [T]
-- Zakładając, że w przeglądarce są wywiady, gdy zapisuję kopię, wtedy plik zawiera je tylko po zaszyfrowaniu hasłem. Bez hasła powstaje kopia bez wywiadów, a aplikacja mówi o tym wprost. [T]
+- Zakładając, że w przeglądarce są wywiady, gdy zapisuję kopię, wtedy plik zawiera badania tylko po zaszyfrowaniu hasłem. Bez hasła powstaje kopia bez badań, czyli bez wywiadów, cytatów, rozbieżności i pomysłów, a aplikacja mówi o tym wprost. [T]
+- Zakładając zaszyfrowaną kopię, gdy wczytuję ją z właściwym hasłem, wtedy badania wracają. [T]
+- Zakładając, że ustawiam hasło do kopii, gdy je wpisuję, wtedy aplikacja uprzedza, że zapomnianego hasła nie da się odzyskać. [T]
 - Zakładając, że od ostatniej kopii minęło 7 dni i coś się zmieniło, gdy otwieram aplikację, wtedy proponuje ona nową kopię. [T]
 
 **H2.4** Jako modelujący chcę wymieniać pliki z innymi narzędziami.
@@ -105,7 +107,7 @@ Każde kryterium ma znacznik: **[T]** sprawdza test automatyczny, **[P]** sprawd
 
 **H3.4** Jako modelujący chcę ocenić ten sam model zależnie od celu.
 - Zakładając, że zadania nie mają typów, gdy zmieniam profil z „Dokumentacja” na „Automatyzacja”, wtedy pojawiają się uwagi o brakujących typach. [T]
-- Zakładając, że pracuję z serwerem, gdy otwieram proces, wtedy obowiązuje profil wybrany przez administratora. [T]
+- Zakładając, że pracuję z serwerem, gdy otwieram proces, wtedy obowiązuje profil, który administrator wybrał dla tego procesu. [T]
 
 ### Etap 4. Karta i procedura
 
@@ -126,6 +128,7 @@ Każde kryterium ma znacznik: **[T]** sprawdza test automatyczny, **[P]** sprawd
 **H4.4** Jako modelujący chcę rozdać procedurę w pliku.
 - Zakładając, że proces jest „gotowy”, gdy eksportuję go do Worda, PDF i HTML, wtedy każda strona ma wersję i datę, a polskie znaki są poprawne. [T]
 - Zakładając, że proces jest szkicem, gdy go eksportuję, wtedy każda strona ma napis „Szkic”. [T]
+- Zakładając, że proces był już „gotowy” i został zmieniony, gdy ponownie oznaczam go jako „gotowy”, wtedy dostaje nowy numer wersji. [T]
 
 **H4.5** Jako modelujący chcę mieć opis i diagram w jednym miejscu.
 - Zakładając, że wypełniłem kartę, gdy otwieram plik w czystym bpmn-js i zapisuję, wtedy nie ma ostrzeżeń i żadne dane nie giną. [T]
@@ -136,6 +139,7 @@ Każde kryterium ma znacznik: **[T]** sprawdza test automatyczny, **[P]** sprawd
 **H5.1** Jako modelujący chcę dostać szkic z opisu słownego.
 - Zakładając, że podałem opis i klucz API (hasło do usługi AI), gdy proszę o szkic, wtedy pokazany diagram nie ma błędów strażnika. [T]
 - Zakładając, że propozycja ma błędy po dwóch poprawkach, gdy praca się kończy, wtedy widzę, że się nie udało i czego brakuje w opisie. [T]
+- Zakładając, że strażnik nie zdołał sprawdzić propozycji, gdy praca się kończy, wtedy aplikacja nie pokazuje jej jako udanej. [T]
 - Zakładając zestaw 20 opisów testowych, gdy uruchamiam pomiar, wtedy znalezionych jest co najmniej 90% kroków, wymyślonych najwyżej 5%, a zgłoszonych co najmniej 80% pułapek. Pomiar uruchamiamy osobno, bo wymaga klucza, a wynik ma nazwę modelu i datę. [P]
 
 **H5.2** Jako modelujący chcę decydować o każdej zmianie.
@@ -156,9 +160,10 @@ Każde kryterium ma znacznik: **[T]** sprawdza test automatyczny, **[P]** sprawd
 
 **H6.1** Jako rozmówca chcę wiedzieć, na co się zgadzam.
 - Zakładając, że zaczynam wywiad, gdy otwiera się pierwszy ekran, wtedy widzę, kto przeczyta całość, kto tylko cytaty, do jakiej usługi AI trafi tekst, kto ma techniczny dostęp do danych i że po roli można mnie rozpoznać. Widzi to każdy rozmówca, nie tylko pierwszy. [T]
-- Zakładając, że nie zaakceptowałem podsumowania, gdy prowadzący otwiera badanie lub mapę rozbieżności, wtedy widzi tylko, że wywiad trwa. [T]
+- Zakładając, że nie zaakceptowałem podsumowania, gdy prowadzący otwiera badanie lub mapę rozbieżności, wtedy widzi tylko, że wywiad trwa. Wyjątek: notatki, które prowadzący sam wkleił. [T]
 - Zakładając, że usuwam wywiad, gdy właściciel otwiera rozstrzygniętą rozbieżność, wtedy nie ma cytatów, a decyzja ma dopisek „źródło usunięte”. [T]
-- Zakładając, że usuwam wywiad, gdy rozbieżność nie jest jeszcze rozstrzygnięta, wtedy znika ona razem z cytatami, odnośnikami kroków i pomysłami z tego wywiadu. [T]
+- Zakładając, że usuwam wywiad, gdy operacja się kończy, wtedy znikają wszystkie jego cytaty, odnośniki kroków i pomysły, także z rozstrzygniętych rozbieżności. [T]
+- Zakładając nierozstrzygniętą rozbieżność, gdy usuwam jedną z relacji, wtedy rozbieżność zostaje tylko wtedy, gdy nadal ma cytaty z co najmniej dwóch relacji. [T]
 
 **H6.2** Jako prowadzący badanie chcę złożyć jeden szkic z kilku relacji.
 - Zakładając, że mam trzy zaakceptowane relacje, gdy powstaje szkic, wtedy nie ma on błędów strażnika, a każdy krok prowadzi do wypowiedzi, z której pochodzi. [T]
@@ -181,6 +186,9 @@ Każde kryterium ma znacznik: **[T]** sprawdza test automatyczny, **[P]** sprawd
 - Zakładając, że proces jest zatwierdzony i ma nowy szkic, gdy otwiera go pracownik, wtedy widzi tylko zatwierdzoną wersję. [T]
 - Zakładając, że właściciel zatwierdza wersję, gdy czytelnik otwiera proces, wtedy od razu widzi nową procedurę. [T]
 - Zakładając, że treść zmieniła się po tym, jak właściciel ją otworzył, gdy klika „zatwierdź”, wtedy serwer odmawia i pokazuje nową treść. [T]
+- Zakładając, że proces ma nierozstrzygnięte rozbieżności, gdy właściciel go zatwierdza, wtedy widzi ich liczbę i musi potwierdzić, że robi to świadomie, a historia to pokazuje. [T]
+- Zakładając, że proces ma już wersję w przygotowaniu, gdy ktoś tworzy nowy szkic albo przywraca inny z kosza, wtedy serwer odmawia i wskazuje istniejący. [T]
+- Zakładając, że zmienił się właściciel, gdy czytam lub eksportuję zatwierdzoną procedurę, wtedy widzę obecnego właściciela i termin, a zmiana jest w historii i dzienniku. [T]
 - Zakładając, że autor jest też właścicielem, gdy zatwierdza proces, wtedy historia pokazuje „autor i zatwierdzający to ta sama osoba”. [T]
 
 **H7.2** Jako firma chcę mieć pewność, że nikt nie obejdzie uprawnień.
@@ -195,20 +203,24 @@ Każde kryterium ma znacznik: **[T]** sprawdza test automatyczny, **[P]** sprawd
 - Zakładając, że w nowej wersji przybył krok, gdy porównuję wersje, wtedy jest wyróżniony na diagramie i opisany zdaniem, na przykład „Dodano krok »Kontrola jakości« w torze Magazyn”. Zmiany nie rozpoznaje się po samym kolorze. [T]
 
 **H7.4** Jako właściciel chcę pamiętać o przeglądzie.
-- Zakładając, że przegląd nie ma ustawionej daty, gdy zatwierdzam proces, wtedy termin wypada za 12 miesięcy i mogę go zmienić. [T]
+- Zakładając, że zatwierdzam dowolną wersję, gdy nie wybieram innej daty, wtedy przegląd wypada za 12 miesięcy od tego dnia. [T]
 - Zakładając, że termin minął, gdy otwieram listę procesów, wtedy widzę proces oznaczony jako „po terminie”, a on nadal obowiązuje. [T]
 - Zakładając, że nic się nie zmieniło, gdy potwierdzam przegląd, wtedy termin się przesuwa, a wersja zostaje ta sama. [T]
 
 **H7.5** Jako administrator chcę uruchomić i odtworzyć system.
 - Zakładając czysty komputer z Dockerem (programem, który uruchamia gotowe paczki z aplikacją), gdy wpisuję `docker compose up`, wtedy aplikacja działa. [T]
 - Zakładając kopię zapasową, gdy ją odtwarzam z właściwym hasłem, wtedy dane są identyczne z oryginałem, poza kluczem AI firmy, który trzeba podać ponownie. Bez hasła kopii nie da się odczytać. [T]
-- Zakładając dane na serwerze, gdy eksportuję je do ZIP i importuję na pustym serwerze, wtedy mam te same procesy, ale żaden nie obowiązuje: najnowsza wersja jest szkicem, a starsze są wycofane. ZIP nie zawiera wywiadów. [T]
-- Zakładając proces „gotowy” z przeglądarki, gdy przenoszę go na serwer, wtedy trafia tam jako „szkic”. [T]
+- Zakładając dane na serwerze, gdy eksportuję je do ZIP i importuję na pustym serwerze, wtedy mam te same procesy, ale żaden nie obowiązuje: najnowsza wersja jest szkicem, a starsze są wycofane. ZIP zawiera też foldery i historię, ale nie zawiera badań, komentarzy ani kont, a aplikacja mówi o tym przed eksportem. [T]
+- Zakładając, że serwer ma już procesy, gdy importuję ZIP, wtedy nic nie zostaje nadpisane, a powtórzony proces pojawia się obok. [T]
+- Zakładając proces „gotowy” z przeglądarki, gdy przenoszę go na serwer, wtedy trafia tam jako „szkic”, a badania zostają w przeglądarce i aplikacja o tym mówi. [T]
+- Zakładając, że wywiad usunięto po wykonaniu kopii, gdy odtwarzam tę kopię, wtedy serwer usuwa go ponownie, na podstawie listy numerów bez treści przechowywanej poza kopią. [T]
 
 **H7.6** Jako zespół chcemy rozmawiać o procesie w jednym miejscu.
 - Zakładając, że proces jest w opinii, gdy czytelnik, który dostał prośbę o opinię, komentuje krok, wtedy modelujący widzi komentarz przy tym kroku. [T]
 - Zakładając zaproszenie do wywiadu, gdy rozmówca otwiera link, wtedy widzi tylko swój wywiad i żadnych innych danych firmy. [T]
 - Zakładając wywiad z AI przez link, gdy rozmówca odpowiada, wtedy działa klucz firmy z ustawionym limitem, a serwer nigdy nie wysyła go do przeglądarki. [T]
+- Zakładając, że limit klucza skończył się w trakcie wywiadu, gdy rozmówca odpowiada, wtedy jego dotychczasowe odpowiedzi zostają, a on wie, co dalej. [T]
+- Zakładając, że minął czas na odpowiedzi, gdy rozmówca wraca do linku, wtedy nadal może przeczytać i usunąć swój wywiad. [T]
 - Zakładając, że dwie osoby zmieniają ten sam szkic, gdy druga zapisuje, wtedy dostaje ostrzeżenie, a obie zmiany da się odzyskać. [T]
 - Zakładając, że usunięto szkic z serwera, gdy modelujący otwiera kosz, wtedy może go przywrócić. [T]
 
@@ -236,7 +248,7 @@ Każde kryterium ma znacznik: **[T]** sprawdza test automatyczny, **[P]** sprawd
 - Zakładając, że otwieram wersję pokazową, gdy ją przeglądam, wtedy znajduję przykładową firmę, trzy procesy i gotową mapę rozbieżności. [T]
 
 **H9.3** Jako firma chcę bezpiecznie używać aplikacji.
-- Zakładając listę zależności, gdy przygotowujemy wydanie, wtedy żadna nie ma znanej luki o wysokiej wadze, a licencja każdej jest zgodna z Apache-2.0 i opisana w `NOTICE`. [T]
+- Zakładając listę zależności, gdy przygotowujemy wydanie, wtedy żadna nie ma znanej luki o wysokiej wadze, a licencja każdej jest na liście dozwolonych i jest opisana w `NOTICE`. [T]
 
 ### Po wersji 1.0
 
@@ -255,7 +267,7 @@ Każde kryterium ma znacznik: **[T]** sprawdza test automatyczny, **[P]** sprawd
 | **Proces** | Jeden powtarzalny sposób pracy, na przykład „Zakup” | Nazwa, folder, właściciel, lista wersji, historia, data przeglądu. Ma najwyżej jedną obowiązującą wersję i najwyżej jedną wersję w przygotowaniu |
 | **Wersja** | Wydanie procesu, które ma numer i status | Plik `.bpmn` z diagramem i kartą, numer, status, autor, daty. Zatwierdzonej wersji nie da się zmienić |
 | **Punkt zapisu** | Automatycznie zapisany stan szkicu, do którego można wrócić | Treść szkicu i czas. Lista punktów zapisu to historia zmian |
-| **Historia procesu** | Najważniejsze wydarzenia procesu | Zmiany statusów, akceptacje i rozstrzygnięcia, bez cytatów. Czyta ją każdy, kto widzi szkic procesu |
+| **Historia procesu** | Najważniejsze wydarzenia procesu | Zmiany statusów i właściciela, akceptacje i rozstrzygnięcia, bez cytatów. Kto ją czyta, mówi tabela w punkcie 6 |
 | **Element** | Pojedyncza rzecz na diagramie, na przykład zadanie, bramka lub tor | Identyfikator, rodzaj, nazwa. Zadanie ma też kartę kroku: opis, system, dokument, RACI, czas, koszt, ryzyko i kontrolę. Wszystkie jej pola są opcjonalne |
 | **Karta procesu** | Opis całości | Wymagane: nazwa, cel, właściciel, wyzwalacz, rezultat, role, systemy, dokumenty. Dodatkowo: zakres, mierniki, data przeglądu. Jeśli proces nie używa systemów lub dokumentów, trzeba zaznaczyć „nie dotyczy” |
 | **Wyjątek** | Świadomie pominięta uwaga strażnika | Reguła, element i powód, wymagany dla ostrzeżeń |
@@ -270,7 +282,8 @@ Zasady:
 - Diagram, karta procesu, karty kroków i wyjątki są w pliku `.bpmn`. Pozostałe dane są obok niego.
 - Wywiady i cytaty nigdy nie trafiają do pliku `.bpmn` ani do eksportu procedury.
 - Na serwerze prawa właściciela wynikają tylko z konta przypisanego przez administratora. Pole „właściciel” w karcie to jego kopia, a import pliku niczego tu nie zmienia.
-- Na serwerze obowiązuje termin przeglądu zapisany w procesie, a nie w pliku. Dlatego można go przesunąć bez nowej wersji.
+- Na serwerze procedura i jej eksport biorą właściciela i termin przeglądu z procesu, a nie z pliku. Dlatego można je zmienić bez nowej wersji.
+- Usunięcie jedynego szkicu przenosi do kosza cały proces razem z badaniem. Opróżnienie kosza kasuje jedno i drugie na stałe.
 - Usunięcie wywiadu nie obejmuje plików, które ktoś wcześniej wyeksportował. Aplikacja mówi o tym przed usunięciem.
 
 ## 6. Statusy i uprawnienia
@@ -301,11 +314,12 @@ Działania niezależne od statusu:
 
 | Działanie | Kto może |
 | --- | --- |
-| Założenie procesu | modelujący |
-| Zarządzanie kontami, przypisanie właściciela, wybór profilu reguł, klucz AI firmy, kopia zapasowa, eksport i import całości w ZIP | administrator metody |
+| Założenie procesu, zmiana jego nazwy i folderu, układanie mapy procesów | modelujący |
+| Odczyt historii procesu, porównanie wersji | modelujący, właściciel procesu, administrator metody |
+| Zarządzanie kontami, przypisanie właściciela, wybór profilu reguł dla procesu, klucz AI firmy, kopia zapasowa, eksport i import całości w ZIP | administrator metody |
 | Import procesu z pliku `.bpmn` lub z przeglądarki, zawsze jako szkic | modelujący |
 | Założenie badania | modelujący, właściciel procesu |
-| Zaproszenie do wywiadu, wklejenie notatek | prowadzący badanie |
+| Zaproszenie do wywiadu, unieważnienie i ponowne wysłanie linku, wklejenie notatek, złożenie szkicu z relacji | prowadzący badanie |
 | Odpowiadanie, poprawianie i akceptacja podsumowania | rozmówca |
 | Odczyt całego wywiadu | rozmówca zawsze, prowadzący badanie dopiero po akceptacji podsumowania. Wyjątek: notatki, które prowadzący sam wkleił |
 | Usunięcie wywiadu | rozmówca, prowadzący badanie |
@@ -318,6 +332,7 @@ Zasady przejść:
 - Wersji w opinii nie da się zmieniać. Najpierw trzeba cofnąć ją do szkicu.
 - Zatwierdzenie wymaga właściciela, pełnej karty i braku błędów strażnika. Ostrzeżenia nie blokują, ale „nie udało się sprawdzić” blokuje tak jak błąd. Warunki sprawdza serwer.
 - Zatwierdzenie dotyczy dokładnie tej treści, którą właściciel widzi.
+- Nierozstrzygnięte rozbieżności nie blokują zatwierdzenia. Właściciel widzi ich liczbę i potwierdza decyzję.
 - Odrzucenie wymaga uwagi. Wersja wraca wtedy do szkicu.
 - Zatwierdzenie nowej wersji automatycznie wycofuje poprzednią.
 - Przekroczony termin przeglądu nie zmienia statusu. Procedura nadal obowiązuje, z widocznym oznaczeniem.
@@ -420,11 +435,10 @@ Poziomy uwag: błąd (error), ostrzeżenie (warning), wskazówka (hint).
 | Nr | Pytanie | Rekomendacja | Rozstrzygnąć przed |
 | --- | --- | --- | --- |
 | O1 | Jak nazwać aplikację? | „Jak robimy”. 31.12.2026 `jakrobimy` nie było w npm, a domena `jakrobimy.pl` wyglądała na wolną. Inne z tym samym wynikiem: „Procesownik”, „Tok pracy”. Znaków towarowych nie sprawdzono | etapem 1, bo nazwa trafi do adresu strony |
-| O2 | Kiedy włączyć R36? Etap 3 obejmuje R21–R36, ale karta procesu powstaje dopiero w etapie 4 | Przenieść R36 do etapu 4 i sprawdzać ją tylko przy oznaczaniu „gotowy” i zatwierdzaniu. Wymaga poprawek w `docs/METODA.md` i `prompty/03-straznik-metody.md` | etapem 3 |
 | O3 | Jaki poziom mają dodatkowe wymagania profili „Analiza” i „Automatyzacja”? `METODA.md` tego nie podaje | Ostrzeżenie, żeby zmiana profilu nie blokowała zatwierdzonych procedur | etapem 3 |
 | O4 | Kim będą 3 osoby do testu procedury? | Wybrać je i umówić, bez zapisywania nazwisk w repozytorium | etapem 4 |
-| O5 | Jak długo przechowywać wywiady? | Proponować usunięcie 90 dni po zatwierdzeniu procesu. Skonsultować z osobą od ochrony danych, bo to dane osobowe | etapem 6 |
-| O6 | Co z usuniętym wywiadem, który jest jeszcze w kopii zapasowej serwera? Kopia ma być identyczna z oryginałem | Przechowywać kopie najwyżej 30 dni i mówić o tym rozmówcy | etapem 7 |
+| O5 | Jak długo przechowywać wywiady? | Proponować usunięcie 90 dni po zatwierdzeniu procesu, a najpóźniej 12 miesięcy po akceptacji podsumowania. Skonsultować z osobą od ochrony danych, bo to dane osobowe | etapem 6 |
+| O6 | Jak długo przechowywać kopie zapasowe serwera? Usunięty wywiad jest w nich do końca tego czasu | Najwyżej 30 dni i mówić o tym rozmówcy | etapem 7 |
 | O7 | Jak wysyłać przypomnienia o przeglądzie: tylko w aplikacji czy także e-mailem? | Na start w aplikacji. E-mail jako opcja, bo wymaga serwera poczty firmy | etapem 7 |
-| O8 | Jak długo ważny jest link do wywiadu i co, jeśli ktoś przekaże go dalej? | 14 dni. Link działa tylko w pierwszej przeglądarce, w której go otwarto, a prowadzący może go unieważnić | etapem 7 |
+| O8 | Ile czasu ma rozmówca na odpowiedzi i co, jeśli ktoś przekaże link dalej? | 14 dni na odpowiedzi, a odczyt i usunięcie tak długo, jak istnieje wywiad. Link działa w pierwszej przeglądarce, w której go otwarto. Gdy rozmówca ją zmieni, prowadzący wysyła nowy, a stary przestaje działać | etapem 7 |
 | O9 | Jak długo kosz na serwerze przechowuje szkice? | 30 dni | etapem 7 |

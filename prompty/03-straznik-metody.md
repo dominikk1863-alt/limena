@@ -10,7 +10,7 @@
 - przycisk „Popraw” tam, gdzie poprawka jest jednoznaczna i odwracalna (na przykład R05, R06, R07, R17, R18, R20),
 - „Pomiń z uzasadnieniem”: wyjątek i powód zapisują się w pliku.
 
-**Zakres, część druga:** R21–R36 i trzy profile z `docs/METODA.md`.
+**Zakres, część druga:** R21–R35 i trzy profile z `docs/METODA.md`. R36 powstaje w etapie 4 (decyzja D29).
 
 **Wymagania**
 

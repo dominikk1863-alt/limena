@@ -44,7 +44,7 @@ Każda z tych reguł ma antyprzykład w `testy/antyprzyklady/` o tym samym numer
 
 ## Druga grupa: R21–R36
 
-Tę grupę dodajemy w drugiej części etapu 3. Do każdej reguły napisz jeden przykład zły i jeden dobry.
+Reguły R21–R35 dodajemy w drugiej części etapu 3, a R36 w etapie 4, razem z kartą procesu. R36 sprawdzamy tylko przy oznaczaniu procesu jako „gotowy” i przy zatwierdzaniu. Do każdej reguły napisz jeden przykład zły i jeden dobry.
 
 | Nr | Reguła | Poziom | Str. |
 | --- | --- | --- | --- |
