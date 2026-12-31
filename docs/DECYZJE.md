@@ -42,11 +42,11 @@ Podjęte 31.12.2026 w etapie 0.
 | D29 | Kiedy budujemy regułę R36? | W etapie 4, razem z kartą procesu | Bez karty nie ma czego sprawdzać |
 | D30 | Czy zamknięcie karty może coś zgubić? | Tylko jedną niedokończoną czynność, na przykład element w trakcie przeciągania | Każda dokończona zmiana jest bezpieczna |
 
-## Propozycje do potwierdzenia razem ze specyfikacją
+## Decyzje z recenzji
 
-Wynikły z recenzji. Zaczynają obowiązywać, gdy właściciel projektu zatwierdzi `docs/SPEC.md`.
+Potwierdzone 31.12.2026 razem z `docs/SPEC.md`.
 
-| Nr | Propozycja | Dlaczego |
+| Nr | Decyzja | Dlaczego |
 | --- | --- | --- |
 | D31 | ZIP nie zawiera badań, komentarzy ani kont. Po imporcie najnowsza wersja jest szkicem | Podrobiony plik nie może wnieść obowiązującej procedury |
 | D32 | Kopia z przeglądarki zawiera badania tylko wtedy, gdy ma hasło | Cytaty są wrażliwe |

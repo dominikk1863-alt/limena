@@ -21,7 +21,7 @@ Etap zaczynamy dopiero wtedy, gdy bramka poprzedniego jest zaliczona. Szczegół
 
 Zaktualizuj po każdym etapie.
 
-- [ ] Etap 0
+- [x] Etap 0
 - [ ] Etap 1
 - [ ] Etap 2
 - [ ] Etap 3 → wydanie 0.1

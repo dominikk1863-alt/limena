@@ -1,6 +1,6 @@
 # Specyfikacja
 
-Status: **do zatwierdzenia**. Wersja z 31.12.2026.
+Status: **zatwierdzona** przez właściciela projektu 31.12.2026.
 
 Ten dokument mówi, co aplikacja ma robić i jak to sprawdzimy. Powody decyzji są w `docs/DECYZJE.md`, reguły modelowania w `docs/METODA.md`, a kolejność prac w `docs/PLAN.md`. Pełny zakres każdego etapu jest w `prompty/`: ta specyfikacja go nie zawęża. Nazwa „Nurt” jest robocza.
 
