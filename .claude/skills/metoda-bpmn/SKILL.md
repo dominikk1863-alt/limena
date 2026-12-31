@@ -1,6 +1,6 @@
 ---
 name: metoda-bpmn
-description: Zasady modelowania BPMN 2.0 obowiązujące w projekcie Nurt. Użyj przy tworzeniu lub ocenie diagramów, pisaniu reguł strażnika, szablonów procesów, komunikatów o błędach i danych testowych.
+description: Zasady modelowania BPMN 2.0 obowiązujące w projekcie Limena. Użyj przy tworzeniu lub ocenie diagramów, pisaniu reguł strażnika, szablonów procesów, komunikatów o błędach i danych testowych.
 ---
 
 # Metoda BPMN w projekcie

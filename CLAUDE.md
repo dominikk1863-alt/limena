@@ -1,4 +1,4 @@
-# Nurt: aplikacja do zarządzania procesami BPMN 2.0
+# Limena: aplikacja do zarządzania procesami BPMN 2.0
 
 Kontekst: `docs/WIZJA.md`, `docs/DECYZJE.md`, `docs/PLAN.md`, `docs/SPEC.md` (powstaje w etapie 0). Reguły modelowania: `docs/METODA.md`.
 
